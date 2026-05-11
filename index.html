@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OverCrest. Brand-building for aftermarket auto.</title>
+  <meta name="description" content="OverCrest is a media studio that helps aftermarket automotive brands grow their audience, build community, and monetize through content. Built for tuners, exhaust companies, parts manufacturers, and performance shops." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OverCrest. Brand-building for aftermarket auto." />
+  <meta property="og:description" content="Grow, own, and monetize your audience. So what you build today still belongs to you in five years." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CDN (production-ready for a single-page site this size) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces, Geist, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFCF3',
+            'cream-2': '#F7F1E1',
+            teal: '#086572',
+            'teal-dark': '#054952',
+            glow: '#6FE3B0',
+            ink: '#1A1410',
+            'ink-soft': '#3A3530'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Geist', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          letterSpacing: {
+            'mono-wide': '0.12em'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: #FFFCF3;
+      color: #1A1410;
+      font-family: 'Geist', system-ui, sans-serif;
+      font-feature-settings: 'ss01', 'ss02';
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif { font-feature-settings: 'ss01', 'liga', 'dlig'; }
+    .em-italic { font-style: italic; font-weight: 500; }
+
+    /* Subtle on-scroll fade-in */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cresting arc logo mark - SVG handles, this is fallback */
+    .crest-mark {
+      filter: drop-shadow(0 0 12px rgba(111, 227, 176, 0.35));
+    }
+
+    /* Number flash */
+    .num-flash {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky nav backdrop */
+    .nav-bg {
+      backdrop-filter: saturate(140%) blur(12px);
+      background: rgba(255, 252, 243, 0.78);
+    }
+
+    /* Hover line for nav links */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 100%;
+      bottom: -4px;
+      height: 1px;
+      background: #086572;
+      transition: right 200ms ease;
+    }
+    .nav-link:hover::after { right: 0; }
+
+    /* CTA button shimmer on hover */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,252,243,0.18), transparent);
+      transition: left 600ms ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+
+    /* Pillar number style */
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: #086572;
+      text-transform: uppercase;
+    }
+
+    /* Asset placeholder visual */
+    .asset-placeholder {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(8, 101, 114, 0.04) 0px,
+          rgba(8, 101, 114, 0.04) 12px,
+          transparent 12px,
+          transparent 24px
+        ),
+        #F7F1E1;
+      border: 1px dashed rgba(8, 101, 114, 0.35);
+    }
+
+    /* Section divider */
+    .section-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(26, 20, 16, 0.12), transparent);
+    }
+
+    /* Mobile menu hidden by default */
+    @media (max-width: 768px) {
+      .mobile-hidden { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+
+  <!-- ============ NAV ============ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-bg border-b border-ink/5">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <!-- Cresting arc mark -->
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="crest-mark">
+          <circle cx="16" cy="16" r="14" stroke="#086572" stroke-width="1.5" fill="none" />
+          <path d="M5 22 Q 16 4, 27 22" stroke="#086572" stroke-width="2.25" stroke-linecap="round" fill="none" />
+          <circle cx="16" cy="9.5" r="2" fill="#6FE3B0" />
+        </svg>
+        <span class="font-serif font-semibold text-[1.05rem] tracking-tight">OverCrest</span>
+      </a>
+
+      <div class="mobile-hidden flex items-center gap-7 text-sm">
+        <a href="#proof" class="nav-link text-ink-soft hover:text-ink">Proof</a>
+        <a href="#why" class="nav-link text-ink-soft hover:text-ink">Why</a>
+        <a href="#what" class="nav-link text-ink-soft hover:text-ink">What we do</a>
+        <a href="#who" class="nav-link text-ink-soft hover:text-ink">Who we work with</a>
+        <a href="#about" class="nav-link text-ink-soft hover:text-ink">About</a>
+      </div>
+
+      <a href="#audit"
+         class="btn-primary inline-flex items-center gap-2 bg-teal text-cream px-4 py-2 rounded-full text-sm font-medium hover:bg-teal-dark transition">
+        Free audit
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M2.5 6h7m0 0L6.5 3m3 3L6.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="pt-32 md:pt-40 pb-20 md:pb-32 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Tagline / breadcrumb-style label -->
+      <div class="reveal flex items-center gap-3 mb-8">
+        <div class="h-px w-10 bg-teal"></div>
+        <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Built for aftermarket auto</span>
+      </div>
+
+      <h1 class="reveal font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.02] tracking-tight max-w-4xl mb-8">
+        We help aftermarket brands <span class="em-italic text-teal">grow, own, and monetize</span> their audience.
+      </h1>
+
+      <p class="reveal text-lg md:text-xl text-ink-soft max-w-2xl leading-relaxed mb-10">
+        So what you build today still belongs to you in five years. Owned media. Real community. Content that compounds.
+      </p>
+
+      <div class="reveal flex flex-col sm:flex-row gap-4 mb-20">
+        <a href="#audit"
+           class="btn-primary inline-flex items-center justify-center gap-2 bg-ink text-cream px-7 py-4 rounded-full font-medium hover:bg-ink-soft transition">
+          Get a free audit
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8m0 0L7.5 3.5M11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#proof"
+           class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-medium text-ink border border-ink/15 hover:border-ink/40 transition">
+          See the proof
+        </a>
+      </div>
+
+      <!-- Hero number flash bar -->
+      <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 pt-8 border-t border-ink/10">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-mono-wide text-teal mb-2">From → To</div>
+          <div class="font-serif text-3xl md:text-4xl font-medium num-flash">5K → 200K</div>
+          <div class="text-xs text-ink-soft mt-1">Instagram followers</div>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase tracking-mono-wide text-teal mb-2">Timeline</div>
+          <div class="font-serif text-3xl md:text-4xl font-medium num-flash">18 months</div>
+          <div class="text-xs text-ink-soft mt-1">Start to scale</div>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase tracking-mono-wide text-teal mb-2">Peak reach</div>
+          <div class="font-serif text-3xl md:text-4xl font-medium num-flash">4M+</div>
+          <div class="text-xs text-ink-soft mt-1">Accounts / 30 days</div>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase tracking-mono-wide text-teal mb-2">Attributed</div>
+          <div class="font-serif text-3xl md:text-4xl font-medium num-flash">$70K/mo</div>
+          <div class="text-xs text-ink-soft mt-1">IG-driven revenue</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-rule max-w-6xl mx-auto"></div>
+
+  <!-- ============ PROOF / CASE STUDY ============ -->
+  <section id="proof" class="py-24 md:py-32 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="reveal mb-12">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Result / 01</span>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight max-w-3xl">
+          This is what <span class="em-italic text-teal">compounding</span> looks like. 5,000 to 200,000 followers in 18 months.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+        <!-- Left: Story -->
+        <div class="reveal space-y-6 text-base md:text-lg leading-relaxed text-ink-soft">
+          <p>
+            We took an enthusiast community brand from cold. <span class="text-ink font-medium">~5,000 unengaged followers, no monetization, nothing the conventional automotive marketing playbook said should be working.</span> Then we ran the system end to end.
+          </p>
+          <p>
+            We rebuilt the content strategy around <span class="text-ink font-medium">sound, drama, and visual transformation</span>. The three highest-leverage formats for performance car content. We engineered breakout posts, not maintenance posts. We brought creators in. We built the in-person community alongside the digital one.
+          </p>
+          <p>
+            By month 18, the account had 200,000 followers, was reaching over <span class="text-ink font-medium">4 million accounts in a 30-day window</span> (+1,636% growth), and was generating approximately <span class="text-ink font-medium">$70,000/month</span> in Instagram-attributed revenue at peak.
+          </p>
+          <p class="font-serif text-xl text-ink">
+            <span class="em-italic">Not luck.</span> The system. Running end to end.
+          </p>
+        </div>
+
+        <!-- Right: Custom SVG growth chart -->
+        <div class="reveal">
+          <div class="bg-cream-2/40 rounded-2xl p-8 md:p-10">
+
+            <!-- Chart header -->
+            <div class="flex items-end justify-between mb-6">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-mono-wide text-teal mb-1">Instagram followers</div>
+                <div class="font-serif text-2xl md:text-3xl font-medium text-ink">5K &nbsp;<span class="text-ink-soft/50 font-normal">→</span>&nbsp; 200K</div>
+              </div>
+              <div class="text-right">
+                <div class="font-mono text-[10px] uppercase tracking-mono-wide text-ink-soft mb-1">Over</div>
+                <div class="font-serif text-xl text-ink em-italic">18 months</div>
+              </div>
+            </div>
+
+            <!-- The chart -->
+            <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" preserveAspectRatio="xMidYMid meet">
+              <!-- Gridlines -->
+              <g stroke="#1A1410" stroke-opacity="0.06" stroke-width="1">
+                <line x1="55" y1="30" x2="585" y2="30" />
+                <line x1="55" y1="95" x2="585" y2="95" />
+                <line x1="55" y1="160" x2="585" y2="160" />
+                <line x1="55" y1="225" x2="585" y2="225" />
+                <line x1="55" y1="290" x2="585" y2="290" />
+              </g>
+
+              <!-- Y-axis labels -->
+              <g fill="#3A3530" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+                <text x="48" y="34">200K</text>
+                <text x="48" y="99">150K</text>
+                <text x="48" y="164">100K</text>
+                <text x="48" y="229">50K</text>
+                <text x="48" y="294">0</text>
+              </g>
+
+              <!-- X-axis labels -->
+              <g fill="#3A3530" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+                <text x="55" y="318">M0</text>
+                <text x="232" y="318">M6</text>
+                <text x="408" y="318">M12</text>
+                <text x="585" y="318">M18</text>
+              </g>
+
+              <!-- Area fill (gradient) -->
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#086572" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#086572" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <path d="M 55,284
+                       C 160,282 215,275 265,255
+                       S 365,190 415,140
+                       S 515,50 585,30
+                       L 585,290 L 55,290 Z"
+                    fill="url(#areaGrad)" />
+
+              <!-- Curve -->
+              <path d="M 55,284
+                       C 160,282 215,275 265,255
+                       S 365,190 415,140
+                       S 515,50 585,30"
+                    fill="none" stroke="#086572" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Milestone marker: peak revenue annotation around month 14 -->
+              <g>
+                <line x1="468" y1="80" x2="468" y2="290" stroke="#086572" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 3" />
+                <circle cx="468" cy="80" r="3.5" fill="#FFFCF3" stroke="#086572" stroke-width="2" />
+                <text x="475" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#086572">PEAK: $70K/mo revenue</text>
+              </g>
+
+              <!-- Start dot -->
+              <circle cx="55" cy="284" r="4" fill="#FFFCF3" stroke="#086572" stroke-width="2" />
+
+              <!-- End dot with glow halo -->
+              <circle cx="585" cy="30" r="10" fill="#6FE3B0" opacity="0.35" />
+              <circle cx="585" cy="30" r="6" fill="#6FE3B0" opacity="0.55" />
+              <circle cx="585" cy="30" r="4" fill="#086572" />
+            </svg>
+
+            <!-- Caption below chart -->
+            <div class="mt-5 pt-5 border-t border-ink/10 flex items-center justify-between text-xs">
+              <div class="font-mono uppercase tracking-mono-wide text-ink-soft">Brand build / 2024 to 2025</div>
+              <div class="font-mono uppercase tracking-mono-wide text-teal">Source: meta business suite</div>
+            </div>
+
+          </div>
+
+          <!-- 3-stat row -->
+          <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+            <div class="bg-cream-2 rounded-xl py-4 px-3">
+              <div class="font-serif text-2xl font-medium text-ink">+1,636%</div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-ink-soft mt-1">Reach growth</div>
+            </div>
+            <div class="bg-cream-2 rounded-xl py-4 px-3">
+              <div class="font-serif text-2xl font-medium text-ink">4M+</div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-ink-soft mt-1">Peak reach / 30d</div>
+            </div>
+            <div class="bg-cream-2 rounded-xl py-4 px-3">
+              <div class="font-serif text-2xl font-medium text-ink">$70K</div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-ink-soft mt-1">Mo. revenue</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-rule max-w-6xl mx-auto"></div>
+
+  <!-- ============ WHY WE EXIST ============ -->
+  <section id="why" class="py-24 md:py-32 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+
+        <!-- Left: small label -->
+        <div class="md:col-span-3 reveal">
+          <div class="md:sticky md:top-28">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="h-px w-8 bg-teal"></div>
+              <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Why we exist</span>
+            </div>
+            <div class="hidden md:block text-sm text-ink-soft leading-relaxed">
+              Our thesis on why content + community has become a business pillar. Not a marketing nice-to-have.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: editorial body -->
+        <div class="md:col-span-9 reveal">
+
+          <h2 class="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight mb-10 max-w-3xl">
+            Brands that aren't building community are <span class="em-italic text-teal">falling behind.</span> Quietly at first.
+          </h2>
+
+          <div class="space-y-6 text-lg md:text-xl text-ink-soft leading-relaxed max-w-2xl">
+            <p>
+              Owned media is how brand-building works now. The audience you produce content for, distribute to, and actually keep. Paid attention is rented. The audience you build belongs to you.
+            </p>
+            <p>
+              A content system that's <span class="text-ink font-medium">repeatable, trackable, and easily tweakable</span> isn't a marketing nice-to-have anymore. It's a business pillar. The brands winning in this niche already operate this way. They didn't get there by accident. You can't catch up by posting harder.
+            </p>
+          </div>
+
+          <!-- Pull quote / kicker -->
+          <div class="mt-14 pt-10 border-t border-ink/10 max-w-3xl">
+            <p class="font-serif text-2xl md:text-3xl leading-snug text-ink em-italic">
+              Our job is to embed your brand in car culture. Not advertise to it. To signal <span class="text-teal">community</span>, not just parts.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule max-w-6xl mx-auto"></div>
+
+  <!-- ============ WHAT WE DO / 3 PILLARS ============ -->
+  <section id="what" class="py-24 md:py-32 px-6 md:px-10 bg-cream-2/40">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="reveal mb-16">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">What we do</span>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight max-w-3xl">
+          A three-pillar service. <span class="em-italic text-teal">Built end-to-end.</span>
+        </h2>
+        <p class="mt-6 text-lg text-ink-soft max-w-2xl">
+          We don't sell marketing services. We build the brand. The audience, the people who create for it, and the systems that turn attention into revenue.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 md:gap-10">
+
+        <!-- Pillar 1 -->
+        <div class="reveal">
+          <div class="pillar-num mb-4">Pillar 01</div>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium tracking-tight mb-4 leading-tight">
+            Build the <span class="em-italic text-teal">audience</span>
+          </h3>
+          <p class="text-ink-soft leading-relaxed">
+            Content strategy, scripts, and systems that grow Instagram from cold to compounding. We engineer breakout content. Not the maintenance posts every other agency churns out.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="reveal">
+          <div class="pillar-num mb-4">Pillar 02</div>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium tracking-tight mb-4 leading-tight">
+            Pair with <span class="em-italic text-teal">creators</span>
+          </h3>
+          <p class="text-ink-soft leading-relaxed">
+            Direct access to a vetted roster of automotive creators, from micro-influencers to major names, producing content for your brand. We've been in the scene long enough to know who actually moves units.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="reveal">
+          <div class="pillar-num mb-4">Pillar 03</div>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium tracking-tight mb-4 leading-tight">
+            Turn audience into <span class="em-italic text-teal">revenue</span>
+          </h3>
+          <p class="text-ink-soft leading-relaxed">
+            Funnels, community offers, distribution systems. Plus in-person brand-building: meetups, creator days, cars-and-coffee. Where audiences become customers.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-rule max-w-6xl mx-auto"></div>
+
+  <!-- ============ WHO WE WORK WITH / ICP ============ -->
+  <section id="who" class="py-24 md:py-32 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="reveal mb-16">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Who we work with</span>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight max-w-3xl">
+          We're not for everyone. <span class="em-italic text-teal">That's the point.</span>
+        </h2>
+        <p class="mt-6 text-lg text-ink-soft max-w-2xl">
+          OverCrest works with a narrow band of US-based aftermarket brands. We say no often. Here's the filter.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16">
+
+        <!-- Best fit -->
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-2 h-2 rounded-full bg-glow"></div>
+            <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Best fit</span>
+          </div>
+          <ul class="space-y-4 text-ink-soft">
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-teal mt-1">✓</span>
+              <span><span class="text-ink font-medium">Aftermarket performance brands.</span> Exhaust, intake, forced induction, body kits, aero, wheels, suspension, engine internals.</span>
+            </li>
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-teal mt-1">✓</span>
+              <span><span class="text-ink font-medium">US-based, boutique to mid-size.</span> Typically 10K to 200K Instagram followers, $2M to $20M revenue.</span>
+            </li>
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-teal mt-1">✓</span>
+              <span><span class="text-ink font-medium">Real product-market fit.</span> You sell something people already want. You just don't have the content output to match the demand.</span>
+            </li>
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-teal mt-1">✓</span>
+              <span><span class="text-ink font-medium">Products with inherent content moments.</span> Sound, drama, visual transformation. The kind of build that stops a scroll.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Not for -->
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-2 h-2 rounded-full bg-ink/30"></div>
+            <span class="font-mono text-xs uppercase tracking-mono-wide text-ink-soft">Not for</span>
+          </div>
+          <ul class="space-y-4 text-ink-soft">
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-ink-soft/40 mt-1">✕</span>
+              <span>Generalist automotive marketing</span>
+            </li>
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-ink-soft/40 mt-1">✕</span>
+              <span>Dealerships, OEM brands, or non-aftermarket auto</span>
+            </li>
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-ink-soft/40 mt-1">✕</span>
+              <span>Boring product categories: oil, filters, fluids, fasteners</span>
+            </li>
+            <li class="flex gap-3 leading-relaxed">
+              <span class="text-ink-soft/40 mt-1">✕</span>
+              <span>Large brands with established in-house creative teams</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-rule max-w-6xl mx-auto"></div>
+
+  <!-- ============ IN-PERSON COMMUNITY ============ -->
+  <section id="community" class="py-24 md:py-32 px-6 md:px-10 bg-cream-2/40">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Top: heading + intro -->
+      <div class="reveal mb-14 max-w-3xl">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">In-person</span>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight mb-6">
+          Audiences become customers <span class="em-italic text-teal">in person.</span>
+        </h2>
+        <p class="text-lg text-ink-soft leading-relaxed mb-4">
+          Instagram builds the audience. Meetups close the loop. We help clients run cars-and-coffee gatherings, creator days, and community activations that turn followers into a tribe. Then that tribe into recurring revenue.
+        </p>
+        <p class="text-base text-ink-soft leading-relaxed">
+          This is the part most marketing agencies skip. We don't.
+        </p>
+      </div>
+
+      <!-- Hero photo: scale shot -->
+      <figure class="reveal aspect-[2/1] rounded-2xl overflow-hidden bg-cream-2 relative group mb-3 md:mb-4">
+        <img src="assets/meet-hero.jpg"
+             alt="Aerial view of a supercar meet in a city plaza, with rows of Lamborghinis, McLarens, Ferraris, Shelby GT500 and crowds walking between cars"
+             class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.02]" />
+      </figure>
+
+      <!-- Texture grid: 3 across, authentic scene shots -->
+      <div class="reveal grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+
+        <!-- Wide outdoor lot meet with classics + sports cars -->
+        <figure class="aspect-[4/3] rounded-xl overflow-hidden bg-cream-2 relative group">
+          <img src="assets/meet-lot.jpg"
+               alt="Wide outdoor sports car meet with classics and exotics under palm trees"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+        </figure>
+
+        <!-- Supercar parking lot meet -->
+        <figure class="aspect-[4/3] rounded-xl overflow-hidden bg-cream-2 relative group">
+          <img src="assets/meet-exotics.png"
+               alt="Supercar parking lot meet with Lamborghinis, McLarens, and exotics in California hills"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+        </figure>
+
+        <!-- Urban street meet with 911 -->
+        <figure class="aspect-[4/3] rounded-xl overflow-hidden bg-cream-2 relative group">
+          <img src="assets/meet-street.jpg"
+               alt="Cars-and-coffee gathering on an urban street with city skyline"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+        </figure>
+
+      </div>
+
+      <!-- Caption strip below gallery -->
+      <div class="reveal mt-6 flex items-center justify-between text-xs">
+        <div class="font-mono uppercase tracking-mono-wide text-ink-soft">A few from the road / San Diego</div>
+        <div class="font-mono uppercase tracking-mono-wide text-teal">Real meets. Real community.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-rule max-w-6xl mx-auto"></div>
+
+  <!-- ============ ABOUT GRIFFIN ============ -->
+  <section id="about" class="py-24 md:py-32 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="reveal mb-12">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Who's behind it</span>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-10 md:gap-16">
+        <div class="md:col-span-3 reveal">
+          <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight mb-8">
+            600 million views. <span class="em-italic text-teal">Zero paid ads.</span>
+          </h2>
+
+          <div class="space-y-5 text-base md:text-lg leading-relaxed text-ink-soft">
+            <p>
+              That's the receipt across every brand I've built and worked with. Pure organic. Owned audience. Content that compounds because the person making it actually lives in the scene.
+            </p>
+            <p>
+              I'm <span class="text-ink font-medium">Griffin</span>. Ten years deep in car culture as a participant, not an observer. I've been to the meetups. I know the creators by first name. I've built brands in this niche from cold start to compounding, and watched them grow because the content sounded like the culture, not like a brochure trying to enter it.
+            </p>
+            <p>
+              Most automotive marketing agencies are tourists. I'm not.
+            </p>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 reveal">
+          <div class="bg-cream-2 rounded-2xl p-8 space-y-5">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-teal mb-2">Cumulative reach</div>
+              <div class="text-sm text-ink-soft leading-relaxed">600M+ views across the brands I've built and worked with</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-teal mb-2">Paid ad spend</div>
+              <div class="text-sm text-ink-soft leading-relaxed">$0. Every view earned. Every audience owned.</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-teal mb-2">Years in the scene</div>
+              <div class="text-sm text-ink-soft leading-relaxed">10 as a participant, not an observer</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-mono-wide text-teal mb-2">Network</div>
+              <div class="text-sm text-ink-soft leading-relaxed">Direct access to vetted automotive creators, micro to major</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ WHAT WE BELIEVE / CULTURE STATEMENT ============ -->
+  <section class="py-24 md:py-32 px-6 md:px-10 bg-ink text-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal max-w-3xl mx-auto text-center">
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <div class="h-px w-12 bg-glow"></div>
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-glow">Our position</span>
+          <div class="h-px w-12 bg-glow"></div>
+        </div>
+        <h2 class="font-serif text-3xl md:text-5xl leading-tight tracking-tight mb-12">
+          Brand-building is the category. <span class="em-italic text-glow">Marketing is a tactic.</span>
+        </h2>
+        <div class="space-y-6 text-base md:text-lg leading-relaxed text-cream/80 text-left">
+          <p class="flex gap-4"><span class="font-mono text-glow text-sm pt-1 shrink-0">01</span><span>Owned media is more valuable than rented attention.</span></p>
+          <p class="flex gap-4"><span class="font-mono text-glow text-sm pt-1 shrink-0">02</span><span>Most automotive marketing agencies are tourists.</span></p>
+          <p class="flex gap-4"><span class="font-mono text-glow text-sm pt-1 shrink-0">03</span><span>Sound, drama, and visual transformation are the three highest-leverage content formats in this niche.</span></p>
+          <p class="flex gap-4"><span class="font-mono text-glow text-sm pt-1 shrink-0">04</span><span>In-person community is where audiences become customers.</span></p>
+          <p class="flex gap-4"><span class="font-mono text-glow text-sm pt-1 shrink-0">05</span><span>What you build today should still belong to you in five years.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA / AUDIT ============ -->
+  <section id="audit" class="py-24 md:py-32 px-6 md:px-10">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <div class="reveal">
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <div class="h-px w-10 bg-teal"></div>
+          <span class="font-mono text-xs uppercase tracking-mono-wide text-teal">Free audit</span>
+          <div class="h-px w-10 bg-teal"></div>
+        </div>
+
+        <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight mb-8">
+          Get a <span class="em-italic text-teal">20-minute teardown</span> of your content.
+        </h2>
+
+        <p class="text-lg md:text-xl text-ink-soft leading-relaxed mb-12 max-w-2xl mx-auto">
+          We'll look at your last 30 days of Instagram, identify the three highest-leverage formats you're not using, and show you what's left on the table. No pitch unless you ask.
+        </p>
+
+        <a href="mailto:griffin@thegridsociety.com?subject=Free%20audit%20request&body=Hey%20Griffin%2C%0A%0AI'd%20like%20a%20free%20content%20audit.%0A%0ABrand%20name%3A%0AInstagram%3A%0AWhat%20I%20want%20help%20with%3A"
+           class="btn-primary inline-flex items-center justify-center gap-3 bg-ink text-cream px-10 py-5 rounded-full text-lg font-medium hover:bg-ink-soft transition">
+          Email Griffin
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10m0 0L9.5 4.5M13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <p class="mt-8 text-sm text-ink-soft">
+          Or DM <a href="#" class="text-teal hover:underline">@overcrest</a> on Instagram
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-ink/10 py-12 px-6 md:px-10 bg-cream-2/30">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#086572" stroke-width="1.5" fill="none" />
+          <path d="M5 22 Q 16 4, 27 22" stroke="#086572" stroke-width="2.25" stroke-linecap="round" fill="none" />
+          <circle cx="16" cy="9.5" r="2" fill="#6FE3B0" />
+        </svg>
+        <span class="font-serif font-semibold tracking-tight">OverCrest</span>
+      </div>
+
+      <div class="font-mono text-xs uppercase tracking-mono-wide text-ink-soft">
+        © 2026 OverCrest. Built for aftermarket auto.
+      </div>
+
+      <div class="flex items-center gap-4 text-sm">
+        <a href="mailto:griffin@thegridsociety.com" class="text-ink-soft hover:text-ink transition">Email</a>
+        <span class="text-ink/20">·</span>
+        <a href="#" class="text-ink-soft hover:text-ink transition">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JS: scroll reveal ============ -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>
